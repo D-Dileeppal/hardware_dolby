@@ -26,7 +26,12 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
     private var dolbyEffect: DolbyAudioEffect? = createDolbyEffect()
 
     val isEffectAvailable: Boolean
-        get() = dolbyEffect != null
+        get() {
+            if (dolbyEffect == null) {
+                checkEffect()
+            }
+            return dolbyEffect != null
+        }
 
     val effectUnavailableReason: String
         get() = effectInitializationError ?: "Dolby audio effect is unavailable."
