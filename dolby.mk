@@ -49,7 +49,8 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_PACKAGES += \
     LunarisDolby
 
-# USE_HWDAP must be defined before inheriting this product file.
+# Software DAP is the safe default; devices may select hardware DAP before inheritance.
+USE_HWDAP ?= false
 $(call soong_config_set_bool,dolby_codec2,use_hwdap,$(USE_HWDAP))
 
 ifeq ($(USE_HWDAP),true)
