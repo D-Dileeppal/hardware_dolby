@@ -71,6 +71,13 @@ class DolbyViewModel(application: Application) : AndroidViewModel(application) {
         
         viewModelScope.launch(Dispatchers.IO) {
             try {
+                if (!repository.isEffectAvailable) {
+                    val reason = repository.effectUnavailableReason
+                    DolbyConstants.dlog(TAG, "Dolby audio effect unavailable: $reason")
+                    _uiState.value = DolbyUiState.Error("Dolby audio engine unavailable: $reason")
+                    return@launch
+                }
+
                 val enabled = repository.getDolbyEnabled()
                 val profile = repository.getCurrentProfile()
                 val bandMode = repository.getBandMode()
